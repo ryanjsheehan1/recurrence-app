@@ -77,7 +77,7 @@ export function OverviewTab({
         <div className="flex items-baseline justify-between mb-6">
           <div>
             <LabelCaps>Incident timeline</LabelCaps>
-            <h2 className="font-display text-2xl" style={{ color: "var(--ink)" }}>
+            <h2 className="font-display text-3xl" style={{ color: "var(--ink)" }}>
               All 18 incidents, eight months
             </h2>
           </div>
