@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #faf7f2;
+  --paper-deep: #f3ede1;
+  --ink: #1a1a1a;
+  --ink-soft: #595959;
+  --ink-muted: #8a8275;
+  --rust: #8c3a2a;
+  --rust-soft: #c47750;
+  --rust-bg: #f0d9ce;
+  --teal: #2d5959;
+  --teal-soft: #6a8a8a;
+  --tan: #ebe4d6;
+  --border: #d4ccbf;
+  --border-soft: #e6dfd1;
+  --warning: #a86028;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-display { font-family: 'Fraunces', Georgia, serif; }
+.font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+.stat-num {
+  font-family: 'Fraunces', Georgia, serif;
+  font-feature-settings: "tnum", "ss01";
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.tab-btn {
+  position: relative;
+  padding: 0.6rem 0;
+  margin-right: 2rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition: color 0.15s ease;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { color: var(--ink); }
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--rust);
+}
+
+.sev-marker {
+  border-radius: 1px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.sev-marker:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(140, 58, 42, 0.2);
+}
+
+.pullquote {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.conf-bar {
+  height: 4px;
+  background: var(--border-soft);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.conf-bar-fill {
+  height: 100%;
+  background: var(--teal);
+}
+
+.section-rule {
+  border-top: 1px solid var(--border);
+  margin: 3rem 0;
+}
+
+.label-caps {
+  font-family: 'IBM Plex Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.pattern-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.pattern-card:hover {
+  border-color: var(--rust);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+
+@media print {
+  .no-print { display: none; }
 }
