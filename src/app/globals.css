@@ -50,6 +50,8 @@ body::before {
   position: relative;
   padding: 0.6rem 0;
   margin-right: 2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-family: 'IBM Plex Sans', sans-serif;
   font-size: 0.95rem;
   font-weight: 500;
@@ -126,6 +128,40 @@ body::before {
   to { opacity: 1; transform: translateY(0); }
 }
 .fade-up { animation: fadeUp 0.5s ease forwards; }
+
+/* Keyboard focus — never invisible */
+:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Balanced heading wrapping */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+/* Tab nav scrollable on mobile */
+.tab-nav {
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; opacity: 1; transform: none; }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 @media print {
   .no-print { display: none; }
